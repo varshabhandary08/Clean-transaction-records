@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"25 duplicates removed, 17 quarantined, 483 clean, revenue 699180.0","25 duplicates removed, 17 quarantined, 483 clean, revenue 699180.0",PASS,Notebook cells 15-18 output
+T02,Missing or empty input,Clear error for an empty table and for a missing file; no output produced,empty table: ValueError 'Input has no data rows - nothing to clean' | missing file: FileNotFoundError,PASS,Error messages shown in notebook
+T03,Constraint violation,3 bad rows quarantined with reasons; only ORD-9001 clean with revenue 1000,"quarantined {'ORD-9002': 'invalid_date', 'ORD-9003': 'bad_quantity', 'ORD-9004': 'bad_or_missing_unit_price'}; clean ['ORD-9001'], revenue 1000.0",PASS,Synthetic test table (labelled synthetic)

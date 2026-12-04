@@ -1,0 +1,11 @@
+check,rows,action
+raw rows read,525,input left unchanged
+exact duplicate rows,25,"removed, first copy kept"
+category labels with extra spaces or wrong case,8,trimmed and set to Title Case
+invalid dates (after duplicates removed),10,"quarantined, not repaired"
+missing unit_price (after duplicates removed),8,"quarantined, not imputed"
+rows with both problems,1,counted once in quarantine
+quarantined rows (total),17,saved to quarantine.csv
+clean rows,483,saved to clean_transactions.csv
+clean rows that were returned,39,"kept, revenue left blank"
+clean rows with revenue,444,revenue = quantity x unit_price
